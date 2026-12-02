@@ -8,7 +8,8 @@ const create = function () {
     width: 15,
     height: 60,
     color: r.GRAY,
-    velocity: { x: 0, y: 5 * 60 },
+    velocity: 5 * 60,
+    currentVelocity: 0,
   };
 };
 
@@ -17,11 +18,15 @@ const update = function (paddle, dt) {
     r.IsKeyDown(r.KEY_DOWN) &&
     paddle.y + paddle.height < r.GetScreenHeight()
   ) {
-    paddle.y += paddle.velocity.y * dt;
+    // paddle.y += paddle.velocity.y * dt;
+    paddle.currentVelocity = paddle.velocity;
+  } else if (r.IsKeyDown(r.KEY_UP) && paddle.y > 0) {
+    // paddle.y -= paddle.velocity.y * dt;
+    paddle.currentVelocity = -paddle.velocity;
+  } else {
+    paddle.currentVelocity = 0;
   }
-  if (r.IsKeyDown(r.KEY_UP) && paddle.y > 0) {
-    paddle.y -= paddle.velocity.y * dt;
-  }
+  paddle.y += paddle.currentVelocity * dt;
   return paddle;
 };
 
