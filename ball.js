@@ -18,15 +18,8 @@ const verticallyOverlap = function (paddle, ball) {
   );
 };
 
-const hasHitPaddle = function (ball, leftpaddle, rightPaddle) {
-  const distanceFromLeftPaddle = leftpaddle.x + leftpaddle.width - ball.x;
-  return (
-    (distanceFromLeftPaddle <= 1 &&
-      distanceFromLeftPaddle >= 0 &&
-      verticallyOverlap(leftpaddle, ball)) ||
-    (ball.x + ball.width >= rightPaddle.x &&
-      verticallyOverlap(rightPaddle, ball))
-  );
+const hasHitPaddle = function (ball, paddle, distance) {
+  return distance <= 1 && distance >= 0 && verticallyOverlap(paddle, ball);
 };
 
 const hasLeftScreen = function (ball) {
@@ -35,7 +28,12 @@ const hasLeftScreen = function (ball) {
 
 const update = function (balls, dt, leftPaddle, rightPaddle) {
   const [ball] = balls;
-  if (hasHitPaddle(ball, leftPaddle, rightPaddle)) {
+  const distanceFromLeftPaddle = leftPaddle.x + leftPaddle.width - ball.x;
+  const distanceFromRightPaddle = ball.x + ball.width - rightPaddle.x;
+  if (
+    hasHitPaddle(ball, leftPaddle, distanceFromLeftPaddle) ||
+    hasHitPaddle(ball, rightPaddle, distanceFromRightPaddle)
+  ) {
     ball.velocity.x = -1 * ball.velocity.x;
   }
   if (hasLeftScreen(ball)) {
