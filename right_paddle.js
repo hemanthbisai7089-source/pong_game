@@ -18,10 +18,8 @@ const update = function (paddle, dt) {
     r.IsKeyDown(r.KEY_DOWN) &&
     paddle.y + paddle.height < r.GetScreenHeight()
   ) {
-    // paddle.y += paddle.velocity.y * dt;
     paddle.currentVelocity = paddle.velocity;
   } else if (r.IsKeyDown(r.KEY_UP) && paddle.y > 0) {
-    // paddle.y -= paddle.velocity.y * dt;
     paddle.currentVelocity = -paddle.velocity;
   } else {
     paddle.currentVelocity = 0;
