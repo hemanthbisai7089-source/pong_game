@@ -15,6 +15,7 @@ const create = function () {
 const update = function (paddle, dt) {
   if (r.IsKeyDown(r.KEY_S) && paddle.y + paddle.height < r.GetScreenHeight()) {
     paddle.currentVelocity = paddle.velocity;
+  } else if (r.IsKeyDown(r.KEY_W) && paddle.y > 0) {
     paddle.currentVelocity = -paddle.velocity;
   } else {
     paddle.currentVelocity = 0;
