@@ -35,47 +35,34 @@ const hasHitDown = function (ball, paddle, distance) {
 };
 
 const hasLeftScreen = function (ball) {
+  return ball.x + ball.width <= 0 || ball.x >= r.GetScreenWidth();
+};
+
+const overLap = (start1, end1, start2, end2) => {
+  return !(end1 < start2 || end2 < start1);
+};
+
+const checkCollision = (rec1, rec2) => {
   return (
-    ball.x + ball.width <= 0 ||
-    ball.x >= r.GetScreenWidth() ||
-    ball.y >= r.GetScreenHeight() ||
-    ball.y + ball.width <= 0
+    overLap(rec1.x, rec1.x + rec1.width, rec2.x, rec2.x + rec2.width) &&
+    overLap(rec1.y, rec1.y + rec1.height, rec2.y, rec2.y + rec2.height)
   );
 };
 
 const update = function (balls, dt, leftPaddle, rightPaddle) {
   const [ball] = balls;
-  const distanceFromLeftPaddle = leftPaddle.x + leftPaddle.width - ball.x;
-  const distanceFromRightPaddle = ball.x + ball.width - rightPaddle.x;
-  const distanceFromLeftPaddleToTop = ball.y + ball.height - leftPaddle.y;
-  const distanceFromRightPaddleToTop = ball.y + ball.height - rightPaddle.y;
-  const distanceFromLeftPaddleToDown =
-    leftPaddle.y + leftPaddle.height - ball.y;
-  const distanceFromRightPaddleToDown =
-    rightPaddle.y + rightPaddle.height - ball.y;
 
-  if (hasHitPaddle(ball, rightPaddle, distanceFromRightPaddle)) {
+  if (checkCollision(ball, rightPaddle)) {
     ball.velocity.x = -1 * ball.velocity.x;
     ball.velocity.y = rightPaddle.currentVelocity;
   }
-
-  if (hasHitPaddle(ball, leftPaddle, distanceFromLeftPaddle)) {
+  if (checkCollision(ball, leftPaddle)) {
     ball.velocity.x = -1 * ball.velocity.x;
     ball.velocity.y = leftPaddle.currentVelocity;
   }
 
-  if (
-    hasHitTop(ball, leftPaddle, distanceFromLeftPaddleToTop) ||
-    hasHitTop(ball, rightPaddle, distanceFromRightPaddleToTop)
-  ) {
-    ball.velocity.y = -1 * ball.velocity.x;
-  }
-
-  if (
-    hasHitDown(ball, leftPaddle, distanceFromLeftPaddleToDown) ||
-    hasHitDown(ball, rightPaddle, distanceFromRightPaddleToDown)
-  ) {
-    ball.velocity.y = ball.velocity.x;
+  if (ball.y >= r.GetScreenHeight() || ball.y + ball.width <= 0) {
+    ball.velocity.y = -ball.velocity.y;
   }
 
   if (hasLeftScreen(ball)) {
