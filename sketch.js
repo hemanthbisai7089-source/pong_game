@@ -9,8 +9,8 @@ const running = function () {
 };
 
 const update = function (world) {
-  const { leftPaddle, rightPaddle, balls, dt } = world;
-  world.balls = bll.update(balls, dt, leftPaddle, rightPaddle);
+  const { leftPaddle, rightPaddle, ball, dt } = world;
+  world.ball = bll.update(ball, dt, leftPaddle, rightPaddle);
   world.leftsider = ltpd.update(leftPaddle, dt);
   world.rightPaddle = rtpd.update(rightPaddle, dt);
 };
@@ -22,7 +22,7 @@ const draw = function (world) {
   div.draw(world.divider);
   rtpd.draw(world.leftPaddle);
   rtpd.draw(world.rightPaddle);
-  bll.draw(world.balls);
+  bll.draw(world.ball);
 
   r.EndDrawing();
 };
@@ -44,8 +44,8 @@ const setup = function () {
   const rightPaddle = rtpd.create();
   const divider = div.create();
   const ball = bll.create();
-  const balls = [ball];
-  return { WIDTH, HEIGHT, TITTLE, leftPaddle, rightPaddle, divider, balls };
+
+  return { WIDTH, HEIGHT, TITTLE, leftPaddle, rightPaddle, divider, ball };
 };
 
 module.exports = { setup, teardown, running, update, draw };
